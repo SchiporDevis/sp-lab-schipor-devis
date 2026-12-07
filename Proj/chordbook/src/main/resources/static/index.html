@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChordBook — Songbook &amp; Chord Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">♪</div>
+            <div>
+                <h1>ChordBook</h1>
+                <p>Guitar &amp; Piano Setlists</p>
+            </div>
+        </div>
+
+        <div class="sidebar-header">
+            <h2>Songbooks</h2>
+            <button id="toggleNewSongbookBtn" class="btn btn-primary btn-sm" type="button">+ New Songbook</button>
+        </div>
+
+        <form id="newSongbookForm" class="sidebar-form hidden" autocomplete="off">
+            <label>
+                <span>Title *</span>
+                <input id="sbTitle" type="text" placeholder="e.g. Campfire Acoustics" required>
+            </label>
+            <label>
+                <span>Description</span>
+                <input id="sbDescription" type="text" placeholder="Short description">
+            </label>
+            <label>
+                <span>Default Instrument</span>
+                <select id="sbInstrument">
+                    <option value="BOTH">Both (Guitar &amp; Piano)</option>
+                    <option value="GUITAR">Guitar</option>
+                    <option value="PIANO">Piano</option>
+                </select>
+            </label>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Create</button>
+                <button id="cancelNewSongbookBtn" type="button" class="btn btn-ghost btn-sm">Cancel</button>
+            </div>
+        </form>
+
+        <ul id="songbookList" class="songbook-list" aria-label="Songbooks"></ul>
+
+        <div class="sidebar-footer">
+            <a href="/h2-console" target="_blank" rel="noopener">H2 Database Console ↗</a>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        <!-- Top Control Bar -->
+        <header class="topbar">
+            <div class="topbar-group">
+                <span class="control-label">Display Mode</span>
+                <div class="mode-controls">
+                    <select id="modeSelect" aria-label="Chord display mode">
+                        <option value="ORIGINAL">Original</option>
+                        <option value="TRANSPOSE">Transpose (± semitones)</option>
+                        <option value="GUITAR_CAPO">Guitar Capo (0–12)</option>
+                        <option value="PIANO_VOICING">Piano Voicing (LH Bass)</option>
+                    </select>
+
+                    <div id="transposeControl" class="stepper hidden">
+                        <button id="stepsMinusBtn" type="button" class="btn btn-ghost btn-icon" title="-1 semitone">−</button>
+                        <span id="stepsValue" class="stepper-value">0 st</span>
+                        <button id="stepsPlusBtn" type="button" class="btn btn-ghost btn-icon" title="+1 semitone">+</button>
+                    </div>
+
+                    <div id="capoControl" class="stepper hidden">
+                        <label for="capoSelect" class="sr-only">Capo fret</label>
+                        <span class="stepper-label">Capo</span>
+                        <select id="capoSelect">
+                            <option value="0">0 (Song default)</option>
+                            <option value="1">Fret 1</option>
+                            <option value="2">Fret 2</option>
+                            <option value="3">Fret 3</option>
+                            <option value="4">Fret 4</option>
+                            <option value="5">Fret 5</option>
+                            <option value="6">Fret 6</option>
+                            <option value="7">Fret 7</option>
+                            <option value="8">Fret 8</option>
+                            <option value="9">Fret 9</option>
+                            <option value="10">Fret 10</option>
+                            <option value="11">Fret 11</option>
+                            <option value="12">Fret 12</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-group tabs" role="tablist" aria-label="Workspace view">
+                <button id="tabTreeBtn" class="tab-btn active" role="tab" aria-selected="true" type="button">
+                    Tree View <code>&lt;view&gt;</code>
+                </button>
+                <button id="tabSummaryBtn" class="tab-btn" role="tab" aria-selected="false" type="button">
+                    Summary <code>&lt;summary&gt;</code>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <main class="content">
+            <div id="emptyState" class="empty-state hidden">
+                <h2>No Songbook Selected</h2>
+                <p>Choose a songbook from the left sidebar or create a new one to get started.</p>
+            </div>
+
+            <!-- Tree View Panel -->
+            <section id="treePanel" class="panel hidden" aria-label="Songbook tree view"></section>
+
+            <!-- Summary Panel -->
+            <section id="summaryPanel" class="panel hidden" aria-label="Summary view"></section>
+        </main>
+    </div>
+</div>
+
+<!-- Reusable Modal for <add> forms and Diagram Preview -->
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Item</h3>
+            <button id="modalCloseBtn" type="button" class="btn btn-ghost btn-icon" aria-label="Close">✕</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

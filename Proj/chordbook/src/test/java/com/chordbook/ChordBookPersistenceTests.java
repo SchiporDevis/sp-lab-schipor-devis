@@ -56,14 +56,26 @@ class ChordBookPersistenceTests {
         assertFalse(songbooks.isEmpty());
 
         Songbook demo = songbooks.get(0);
-        assertEquals("Acoustic & Piano Favorites", demo.getTitle());
+        assertEquals("Colinde Chill — Chitară & Pian", demo.getTitle());
         assertEquals(Instrument.BOTH, demo.getDefaultInstrument());
-        assertEquals(2, demo.getChildren().size());
+        assertEquals(3, demo.getChildren().size());
 
         Song firstSong = assertInstanceOf(Song.class, demo.get(0));
         Song secondSong = assertInstanceOf(Song.class, demo.get(1));
-        assertEquals(Instrument.GUITAR, firstSong.getInstrument());
-        assertEquals(Instrument.PIANO, secondSong.getInstrument());
+        Song thirdSong = assertInstanceOf(Song.class, demo.get(2));
+        assertEquals("O, noapte preasfințită", firstSong.getTitle());
+        assertEquals("6/8", firstSong.getTimeSignature());
+        assertEquals(Instrument.PIANO, firstSong.getInstrument());
+
+        assertEquals("Am plecat să colindăm (Domn, Domn să-nălțăm!)", secondSong.getTitle());
+        assertEquals("2/4", secondSong.getTimeSignature());
+        assertEquals(2, secondSong.getCapoFret());
+        assertEquals(Instrument.GUITAR, secondSong.getInstrument());
+
+        assertEquals("Steaua sus răsare", thirdSong.getTitle());
+        assertEquals("4/4", thirdSong.getTimeSignature());
+        assertEquals(2, thirdSong.getCapoFret());
+        assertEquals(Instrument.BOTH, thirdSong.getInstrument());
     }
 
     @Test

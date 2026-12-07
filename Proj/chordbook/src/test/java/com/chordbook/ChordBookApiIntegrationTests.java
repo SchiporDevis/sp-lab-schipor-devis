@@ -41,10 +41,31 @@ class ChordBookApiIntegrationTests {
 
     @Test
     void fullApiFlowAddViewSummaryAndDelete() throws Exception {
-        // 1. Seeded demo songbook is returned by GET /api/songbooks
-        mockMvc.perform(get("/api/songbooks"))
+        // 1. Seeded demo songbook (Colinde Chill) is returned by GET /api/songbooks
+        MvcResult seededListResult = mockMvc.perform(get("/api/songbooks"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))));
+                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$[0].title", is("Colinde Chill — Chitară & Pian")))
+                .andExpect(jsonPath("$[0].children", hasSize(3)))
+                .andReturn();
+        long seededSongbookId = objectMapper.readTree(seededListResult.getResponse().getContentAsString())
+                .get(0).get("id").asLong();
+
+        // Verify <summary> and <view> work cleanly on the seeded carols songbook
+        mockMvc.perform(get("/api/nodes/{nodeId}/summary", seededSongbookId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalSongs", is(3)))
+                .andExpect(jsonPath("$.totalBars", is(156)))
+                .andExpect(jsonPath("$.totalDurationSeconds", is(447)))
+                .andExpect(jsonPath("$.formattedDuration", is("07:27")));
+
+        mockMvc.perform(get("/api/nodes/{nodeId}/view", seededSongbookId)
+                        .param("mode", "GUITAR_CAPO"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.children[1].children[0].children[0].metadata.formattedChords",
+                        is("G | G | D7 | G")))
+                .andExpect(jsonPath("$.children[2].children[0].children[0].metadata.formattedChords",
+                        is("Am | Dm | E7 | Am")));
 
         // 2. <add> Create songbook
         MvcResult songbookResult = mockMvc.perform(post("/api/songbooks")

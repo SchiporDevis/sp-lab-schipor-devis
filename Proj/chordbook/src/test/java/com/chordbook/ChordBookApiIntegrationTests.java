@@ -41,11 +41,11 @@ class ChordBookApiIntegrationTests {
 
     @Test
     void fullApiFlowAddViewSummaryAndDelete() throws Exception {
-        // 1. Seeded demo songbook (Colinde Chill) is returned by GET /api/songbooks
+        // 1. Seeded demo songbook (Colinde) is returned by GET /api/songbooks
         MvcResult seededListResult = mockMvc.perform(get("/api/songbooks"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))))
-                .andExpect(jsonPath("$[0].title", is("Colinde Chill — Chitară & Pian")))
+                .andExpect(jsonPath("$[0].title", is("Colinde — Chitară & Pian")))
                 .andExpect(jsonPath("$[0].children", hasSize(3)))
                 .andReturn();
         long seededSongbookId = objectMapper.readTree(seededListResult.getResponse().getContentAsString())

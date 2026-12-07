@@ -28,8 +28,8 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         Songbook songbook = new Songbook(
-                "Colinde Chill — Chitară & Pian",
-                "Songbook acustic de colinde tradiționale, aranjate liniștit pentru chitară și pian (cântat după ureche)",
+                "Colinde — Chitară & Pian",
+                "Songbook acustic de colinde tradiționale, aranjate pentru chitară și pian (cântat după ureche)",
                 Instrument.BOTH
         );
 
@@ -256,7 +256,7 @@ public class DataInitializer implements CommandLineRunner {
         ));
         strofa2.add(new EarNote(
                 "Bas alternativ",
-                "Pentru un vibe chill de colind acustic, alternează basul cu degetul mare (pe A: coarda 5 apoi 4; pe D: coarda 4 apoi 5)."
+                "Pentru un acompaniament cald și relaxat de colind acustic, alternează basul cu degetul mare (pe A: coarda 5 apoi 4; pe D: coarda 4 apoi 5)."
         ));
         strofa2.add(new TimingBlock(8, null, 16, "EASY"));
 

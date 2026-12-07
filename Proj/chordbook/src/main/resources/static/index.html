@@ -1,138 +1,174 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChordBook — Songbook &amp; Chord Manager</title>
+    <title>ChordBook</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="app-shell">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon" aria-hidden="true">♪</div>
-            <div>
-                <h1>ChordBook</h1>
-                <p>Guitar &amp; Piano Setlists</p>
-            </div>
+    <!-- Mobile Sidebar Scrim -->
+    <div id="sidebarScrim" class="scrim hidden" aria-hidden="true"></div>
+
+    <!-- Left Tree Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Library navigation">
+        <div class="sidebar-top">
+            <a href="/" class="brand" id="brandHomeLink">
+                <svg class="icon brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M8 14.5a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 14.5V4.75l8-1.5v8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 12a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span class="brand-name">ChordBook</span>
+            </a>
+
+            <button id="toggleNewSongbookBtn" class="btn btn-quiet btn-sm" type="button" aria-expanded="false" aria-controls="newSongbookForm">
+                <svg class="icon icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>New</span>
+            </button>
         </div>
 
-        <div class="sidebar-header">
-            <h2>Songbooks</h2>
-            <button id="toggleNewSongbookBtn" class="btn btn-primary btn-sm" type="button">+ New Songbook</button>
-        </div>
-
-        <form id="newSongbookForm" class="sidebar-form hidden" autocomplete="off">
-            <label>
-                <span>Title *</span>
+        <!-- Inline New Songbook Form -->
+        <form id="newSongbookForm" class="inline-create-form hidden" autocomplete="off">
+            <div class="field">
+                <label for="sbTitle">Songbook title</label>
                 <input id="sbTitle" type="text" placeholder="e.g. Campfire Acoustics" required>
-            </label>
-            <label>
-                <span>Description</span>
-                <input id="sbDescription" type="text" placeholder="Short description">
-            </label>
-            <label>
-                <span>Default Instrument</span>
+            </div>
+            <div class="field">
+                <label for="sbDescription">Description</label>
+                <input id="sbDescription" type="text" placeholder="Optional note">
+            </div>
+            <div class="field">
+                <label for="sbInstrument">Default instrument</label>
                 <select id="sbInstrument">
-                    <option value="BOTH">Both (Guitar &amp; Piano)</option>
+                    <option value="BOTH">Guitar &amp; Piano</option>
                     <option value="GUITAR">Guitar</option>
                     <option value="PIANO">Piano</option>
                 </select>
-            </label>
-            <div class="form-actions">
+            </div>
+            <div class="inline-form-actions">
+                <button id="cancelNewSongbookBtn" type="button" class="btn btn-quiet btn-sm">Cancel</button>
                 <button type="submit" class="btn btn-primary btn-sm">Create</button>
-                <button id="cancelNewSongbookBtn" type="button" class="btn btn-ghost btn-sm">Cancel</button>
             </div>
         </form>
 
-        <ul id="songbookList" class="songbook-list" aria-label="Songbooks"></ul>
+        <!-- Expandable Songbooks -> Songs Tree -->
+        <nav id="treeNav" class="tree-nav" aria-label="Songbooks and songs"></nav>
 
         <div class="sidebar-footer">
-            <a href="/h2-console" target="_blank" rel="noopener">H2 Database Console ↗</a>
+            <a href="/h2-console" target="_blank" rel="noopener" class="footer-link">
+                <span>H2 Console</span>
+                <svg class="icon icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4h6v6M12 4 4.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
         </div>
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- Right Main Workspace -->
     <div class="workspace">
-        <!-- Top Control Bar -->
         <header class="topbar">
-            <div class="topbar-group">
-                <span class="control-label">Display Mode</span>
-                <div class="mode-controls">
-                    <select id="modeSelect" aria-label="Chord display mode">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn btn-icon btn-quiet mobile-only" type="button" aria-label="Open sidebar">
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+            </div>
+
+            <div class="topbar-right">
+                <div class="playback-controls" aria-label="Chord display mode">
+                    <label for="modeSelect" class="sr-only">Chord display mode</label>
+                    <select id="modeSelect" class="compact-select">
                         <option value="ORIGINAL">Original</option>
-                        <option value="TRANSPOSE">Transpose (± semitones)</option>
-                        <option value="GUITAR_CAPO">Guitar Capo (0–12)</option>
-                        <option value="PIANO_VOICING">Piano Voicing (LH Bass)</option>
+                        <option value="TRANSPOSE">Transpose</option>
+                        <option value="GUITAR_CAPO">Guitar Capo</option>
+                        <option value="PIANO_VOICING">Piano LH</option>
                     </select>
 
-                    <div id="transposeControl" class="stepper hidden">
-                        <button id="stepsMinusBtn" type="button" class="btn btn-ghost btn-icon" title="-1 semitone">−</button>
+                    <div id="transposeControl" class="stepper hidden" role="group" aria-label="Transpose semitones">
+                        <button id="stepsMinusBtn" type="button" class="stepper-btn" aria-label="Transpose down 1 semitone">
+                            <svg class="icon icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
                         <span id="stepsValue" class="stepper-value">0 st</span>
-                        <button id="stepsPlusBtn" type="button" class="btn btn-ghost btn-icon" title="+1 semitone">+</button>
+                        <button id="stepsPlusBtn" type="button" class="stepper-btn" aria-label="Transpose up 1 semitone">
+                            <svg class="icon icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
                     </div>
 
                     <div id="capoControl" class="stepper hidden">
-                        <label for="capoSelect" class="sr-only">Capo fret</label>
-                        <span class="stepper-label">Capo</span>
-                        <select id="capoSelect">
-                            <option value="0">0 (Song default)</option>
-                            <option value="1">Fret 1</option>
-                            <option value="2">Fret 2</option>
-                            <option value="3">Fret 3</option>
-                            <option value="4">Fret 4</option>
-                            <option value="5">Fret 5</option>
-                            <option value="6">Fret 6</option>
-                            <option value="7">Fret 7</option>
-                            <option value="8">Fret 8</option>
-                            <option value="9">Fret 9</option>
-                            <option value="10">Fret 10</option>
-                            <option value="11">Fret 11</option>
-                            <option value="12">Fret 12</option>
+                        <label for="capoSelect" class="stepper-prefix">Fret</label>
+                        <select id="capoSelect" class="stepper-select">
+                            <option value="0">Auto</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
                         </select>
                     </div>
                 </div>
-            </div>
 
-            <div class="topbar-group tabs" role="tablist" aria-label="Workspace view">
-                <button id="tabTreeBtn" class="tab-btn active" role="tab" aria-selected="true" type="button">
-                    Tree View <code>&lt;view&gt;</code>
-                </button>
-                <button id="tabSummaryBtn" class="tab-btn" role="tab" aria-selected="false" type="button">
-                    Summary <code>&lt;summary&gt;</code>
+                <button id="openSummaryBtn" class="btn btn-outline btn-sm" type="button" disabled>
+                    <svg class="icon icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 12.5V8.5M8 12.5V3.5M13 12.5V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Summary</span>
                 </button>
             </div>
         </header>
 
-        <!-- Content Container -->
-        <main class="content">
-            <div id="emptyState" class="empty-state hidden">
-                <h2>No Songbook Selected</h2>
-                <p>Choose a songbook from the left sidebar or create a new one to get started.</p>
-            </div>
-
-            <!-- Tree View Panel -->
-            <section id="treePanel" class="panel hidden" aria-label="Songbook tree view"></section>
-
-            <!-- Summary Panel -->
-            <section id="summaryPanel" class="panel hidden" aria-label="Summary view"></section>
+        <main class="canvas">
+            <div id="canvasInner" class="canvas-inner"></div>
         </main>
     </div>
 </div>
 
-<!-- Reusable Modal for <add> forms and Diagram Preview -->
+<!-- Slide-over Summary Drawer -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+<aside id="summaryDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+        <h2 id="drawerTitle">Summary</h2>
+        <button id="closeDrawerBtn" class="btn btn-icon btn-quiet" type="button" aria-label="Close summary">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+</aside>
+
+<!-- Focused Modal for Multi-field Forms (Add Song / Add Element) -->
 <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
         <div class="modal-header">
-            <h3 id="modalTitle">Add Item</h3>
-            <button id="modalCloseBtn" type="button" class="btn btn-ghost btn-icon" aria-label="Close">✕</button>
+            <h2 id="modalTitle">Add</h2>
+            <button id="modalCloseBtn" type="button" class="btn btn-icon btn-quiet" aria-label="Close dialog">
+                <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </button>
         </div>
         <div id="modalBody" class="modal-body"></div>
     </div>
 </div>
 
-<!-- Toast Notification -->
+<!-- Toast Feedback -->
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script src="/app.js"></script>

@@ -56,7 +56,7 @@ class ChordBookPersistenceTests {
         assertFalse(songbooks.isEmpty());
 
         Songbook demo = songbooks.get(0);
-        assertEquals("Colinde Chill — Chitară & Pian", demo.getTitle());
+        assertEquals("Colinde — Chitară & Pian", demo.getTitle());
         assertEquals(Instrument.BOTH, demo.getDefaultInstrument());
         assertEquals(3, demo.getChildren().size());
 

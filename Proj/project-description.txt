@@ -12,7 +12,7 @@ impartite pe sectiuni (Intro, Strofa, Refren, Bridge, Outro) si elemente muzical
 specifice (progresii de acorduri, diagrame de acorduri, notite pentru cantat dupa
 ureche si durata/masuri).
 
-Proiectul acopera cerintele minime ale materiei, aplicand sabloanele de proiectare
+Proiectul acopera cerintele materiei, aplicand sabloanele de proiectare
 studiate la laborator (in special Composite pentru structura arborescenta si Visitor
 pentru vizualizare si sumar).
 
@@ -47,7 +47,7 @@ pentru vizualizare si sumar).
 - Interfata web: pagina simpla HTML + CSS + JavaScript (servita direct din Spring Boot),
   pentru a testa si folosi rapid operatiile <add>, <view> si <summary>.
 
-5. Sabloane de proiectare vizate (minim necesar)
+5. Sabloane de proiectare vizate
 ------------------------------------------------
 - Composite: modelarea structurii arborescente (Songbook -> Song -> Section -> elemente).
 - Visitor: parcurgerea arborelui pentru operatiile <view> si <summary>.
@@ -61,6 +61,8 @@ Fiecare functionalitate va fi dezvoltata pe un branch separat, creat INTOTDEAUNA
 din branch-ul `main` (nu din branch-ul anterior), iar dupa finalizare va fi integrata
 in `main`:
   - project-01: descrierea proiectului (`Proj/project-description.txt`)
-  - project-02-model: proiect Spring Boot + structura arborescenta (Composite) + DB H2
-  - project-03-api: operatiile <add>, <view>, <summary> (Visitor + REST API)
-  - project-04-ui: interfata web simpla (HTML/CSS/JS)
+  - project-02-setup-model: proiect Spring Boot + structura arborescenta (Composite) + DB H2
+  - project-03-visitor-strategy: strategiile de formatare/transpunere si vizitatorii <view>, <summary>
+  - project-04-rest-api: operatiile <add>, <view>, <summary> (Visitor + REST API)
+  - project-05-web-ui: interfata web simpla (HTML/CSS/JS)
+  - project-06-colinde: popularea bazei de date cu cateva colinde

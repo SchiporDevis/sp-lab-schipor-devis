@@ -11,7 +11,7 @@ public class EarNote extends BaseMusicElement {
 
     private String category;
 
-    @Column(length = 1000)
+    @Column(length = 2000)
     private String content;
 
     public EarNote() {

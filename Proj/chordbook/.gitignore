@@ -3,6 +3,10 @@ target/
 data/
 *.mv.db
 *.trace.db
+application-local.properties
+**/application-local.properties
+.env
+.env.*
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

@@ -1,0 +1,7 @@
+application-local.properties
+**/application-local.properties
+.env
+.env.*
+*.mv.db
+*.trace.db
+data/

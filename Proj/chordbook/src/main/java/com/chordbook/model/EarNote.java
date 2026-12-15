@@ -5,13 +5,16 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+import java.util.Collections;
+import java.util.List;
+
 @Entity
 @Table(name = "ear_notes")
 public class EarNote extends BaseMusicElement {
 
     private String category;
 
-    @Column(length = 1000)
+    @Column(length = 2000)
     private String content;
 
     public EarNote() {
@@ -36,6 +39,11 @@ public class EarNote extends BaseMusicElement {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

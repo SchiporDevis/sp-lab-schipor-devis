@@ -1,6 +1,7 @@
 package com.chordbook.model;
 
 import com.chordbook.visitor.MusicVisitor;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,6 +13,7 @@ public class Songbook extends BaseMusicElement {
 
     private String title;
 
+    @Column(length = 1000)
     private String description;
 
     @Enumerated(EnumType.STRING)

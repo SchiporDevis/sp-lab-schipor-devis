@@ -43,7 +43,7 @@ pentru vizualizare si sumar).
 4. Tehnologii utilizate
 -----------------------
 - Backend: Java 21 + Spring Boot (RESTful API)
-- Baza de date: H2 (cu Spring Data JPA / Hibernate)
+- Baza de date: PostgreSQL in cloud (Supabase) cu Spring Data JPA / Hibernate (si H2 in-memory pentru teste)
 - Interfata web: pagina simpla HTML + CSS + JavaScript (servita direct din Spring Boot),
   pentru a testa si folosi rapid operatiile <add>, <view> si <summary>.
 
@@ -66,3 +66,4 @@ in `main`:
   - project-04-rest-api: operatiile <add>, <view>, <summary> (Visitor + REST API)
   - project-05-web-ui: interfata web simpla (HTML/CSS/JS)
   - project-06-colinde: popularea bazei de date cu cateva colinde
+  - project-07-supabase-db: migrare baza de date pe PostgreSQL in cloud (Supabase) + H2 pentru teste

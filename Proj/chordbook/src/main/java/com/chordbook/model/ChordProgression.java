@@ -1,17 +1,23 @@
 package com.chordbook.model;
 
 import com.chordbook.visitor.MusicVisitor;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
+import java.util.Collections;
+import java.util.List;
+
 @Entity
 @Table(name = "chord_progressions")
 public class ChordProgression extends BaseMusicElement {
 
+    @Column(length = 1000)
     private String chords;
 
+    @Column(length = 2000)
     private String lyricLine;
 
     private String rhythmPattern;
@@ -59,6 +65,11 @@ public class ChordProgression extends BaseMusicElement {
 
     public void setInstrument(Instrument instrument) {
         this.instrument = instrument != null ? instrument : Instrument.BOTH;
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

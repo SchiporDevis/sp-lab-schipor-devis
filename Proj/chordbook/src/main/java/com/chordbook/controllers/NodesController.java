@@ -12,6 +12,7 @@ import com.chordbook.model.BaseMusicElement;
 import com.chordbook.model.SongSection;
 import com.chordbook.visitor.RenderNodeDto;
 import com.chordbook.visitor.SummaryDto;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -36,7 +37,7 @@ public class NodesController {
     @PostMapping("/{parentId}/sections")
     public ResponseEntity<SongSection> addSection(
             @PathVariable Long parentId,
-            @RequestBody AddSectionRequest request
+            @Valid @RequestBody AddSectionRequest request
     ) {
         SongSection created = commandContext.execute(new AddSectionCommand(commandContext, parentId, request));
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -45,7 +46,7 @@ public class NodesController {
     @PostMapping("/{sectionId}/elements")
     public ResponseEntity<BaseMusicElement> addLeafElement(
             @PathVariable Long sectionId,
-            @RequestBody AddLeafElementRequest request
+            @Valid @RequestBody AddLeafElementRequest request
     ) {
         BaseMusicElement created = commandContext.execute(new AddLeafElementCommand(commandContext, sectionId, request));
         return ResponseEntity.status(HttpStatus.CREATED).body(created);

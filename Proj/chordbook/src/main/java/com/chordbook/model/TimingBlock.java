@@ -4,6 +4,9 @@ import com.chordbook.visitor.MusicVisitor;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+import java.util.Collections;
+import java.util.List;
+
 @Entity
 @Table(name = "timing_blocks")
 public class TimingBlock extends BaseMusicElement {
@@ -56,6 +59,11 @@ public class TimingBlock extends BaseMusicElement {
 
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

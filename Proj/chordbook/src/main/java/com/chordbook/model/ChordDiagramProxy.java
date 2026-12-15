@@ -8,6 +8,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
  * Proxy Pattern for ChordDiagram: persists lightweight metadata and lazily loads
  * the real ChordDiagram image content only when explicitly rendered/viewed, not during summaries.
@@ -91,6 +94,11 @@ public class ChordDiagramProxy extends BaseMusicElement {
 
     public String renderImageContent() {
         return loadDiagram().loadImageContent();
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

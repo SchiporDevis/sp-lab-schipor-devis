@@ -8,6 +8,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
+import java.util.Collections;
+import java.util.List;
+
 @Entity
 @Table(name = "chord_diagrams")
 public class ChordDiagram extends BaseMusicElement {
@@ -95,6 +98,11 @@ public class ChordDiagram extends BaseMusicElement {
             this.contentLoaded = true;
         }
         return this.imageContent;
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

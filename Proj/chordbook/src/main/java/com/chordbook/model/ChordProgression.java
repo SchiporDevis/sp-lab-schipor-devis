@@ -7,6 +7,9 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
+import java.util.Collections;
+import java.util.List;
+
 @Entity
 @Table(name = "chord_progressions")
 public class ChordProgression extends BaseMusicElement {
@@ -62,6 +65,11 @@ public class ChordProgression extends BaseMusicElement {
 
     public void setInstrument(Instrument instrument) {
         this.instrument = instrument != null ? instrument : Instrument.BOTH;
+    }
+
+    @Override
+    public List<MusicElement> getChildren() {
+        return Collections.emptyList();
     }
 
     @Override

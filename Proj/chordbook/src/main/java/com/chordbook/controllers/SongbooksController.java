@@ -8,6 +8,7 @@ import com.chordbook.controllers.dto.AddSongRequest;
 import com.chordbook.controllers.dto.CreateSongbookRequest;
 import com.chordbook.model.Song;
 import com.chordbook.model.Songbook;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,7 +37,7 @@ public class SongbooksController {
     }
 
     @PostMapping
-    public ResponseEntity<Songbook> createSongbook(@RequestBody CreateSongbookRequest request) {
+    public ResponseEntity<Songbook> createSongbook(@Valid @RequestBody CreateSongbookRequest request) {
         Songbook created = commandContext.execute(new CreateSongbookCommand(commandContext, request));
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -44,7 +45,7 @@ public class SongbooksController {
     @PostMapping("/{songbookId}/songs")
     public ResponseEntity<Song> addSong(
             @PathVariable Long songbookId,
-            @RequestBody AddSongRequest request
+            @Valid @RequestBody AddSongRequest request
     ) {
         Song created = commandContext.execute(new AddSongCommand(commandContext, songbookId, request));
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
